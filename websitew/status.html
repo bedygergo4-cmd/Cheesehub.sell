@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Status</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-MvF4Zm3K3ZK+UQoG5r1A5ZQp5TRf1Fz8vS3MYGqUxhGaAa+Fj3vU9MOKA1TzLq0XpmZ0nE8ZBQYAD+lXoVrhwg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+    }
+    #bg-scene {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #111;
+      padding: 12px 16px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      border-bottom: 1px solid #222;
+   }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      margin-right: 8px;
+      background: #fff;
+      color: #111;
+      border-radius: 6px;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1rem;
+      user-select: none;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 8px 10px;
+      transition: all 0.3s ease;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav a i {
+      font-size: 1rem;
+    }
+    nav a:hover {
+      transform: scale(1.05);
+      text-shadow: 0 0 8px #ffffffaa;
+    }
+    .spacer {
+      height: 60px;
+    }
+    main {
+      padding: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      z-index: 2;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 60px);
+      flex-direction: column;
+      text-align: center;
+    }
+    .status-container {
+      font-size: 3rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: fadeIn 2s ease forwards;
+      user-select: none;
+    }
+    .status-text {
+      color: #ffffff;
+      text-shadow: 0 0 12px #ffffffcc;
+    }
+    .status-working {
+      color: #00ff5e;
+      text-shadow: 0 0 15px #00ff5ecc;
+    }
+    .status-container:hover .status-text {
+      text-shadow: 0 0 20px #ffffff;
+    }
+    .status-container:hover .status-working {
+      text-shadow: 0 0 25px #00ff5e;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      nav {
+        justify-content: flex-start;
+        gap: 10px;
+      }
+      .spacer {
+        height: 120px;
+      }
+      main {
+        height: auto;
+        padding-bottom: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="bg-scene"></div>
+
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-icon">U</span>
+      Urcheese.gg
+    </a>
+    <nav>
+      <a href="index.html">
+        <i class="fas fa-home"></i> Home
+      </a>
+      <a href="index.html#products">
+        <i class="fas fa-shield-alt"></i> Products
+      </a>
+      <a href="status.html">
+        <i class="fas fa-signal"></i> Status
+      </a>
+      <a href="https://discord.gg/SQv4JmVV5G" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-discord"></i> Discord
+      </a>
+    </nav>
+  </header>
+
+  <div class="spacer"></div>
+
+  <main>
+    <div class="status-container">
+      <div class="status-text">Status:</div>
+      <div class="status-working">working</div>
+    </div>
+  </main>
+
+  <!-- THREE.js Globe and Stars Background -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.154.0/build/three.min.js"></script>
+  <script>
+    const container = document.getElementById("bg-scene");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    container.appendChild(renderer.domElement);
+
+    const globeGeometry = new THREE.SphereGeometry(2, 64, 64);
+    const globeMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.6
+    });
+    const globe = new THREE.Mesh(globeGeometry, globeMaterial);
+    scene.add(globe);
+
+    const starsGeometry = new THREE.BufferGeometry();
+    const starCount = 1000;
+    const starVertices = [];
+
+    for (let i = 0; i < starCount; i++) {
+      const x = (Math.random() - 0.5) * 1000;
+      const y = (Math.random() - 0.5) * 1000;
+      const z = (Math.random() - 0.5) * 1000;
+      starVertices.push(x, y, z);
+    }
+
+    starsGeometry.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(starVertices, 3)
+    );
+
+    const starsMaterial = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 1,
+      sizeAttenuation: true
+    });
+
+    const starField = new THREE.Points(starsGeometry, starsMaterial);
+    scene.add(starField);
+
+    camera.position.z = 5;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      globe.rotation.y += 0.002;
+      globe.rotation.x += 0.001;
+      starField.rotation.y += 0.0005;
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
